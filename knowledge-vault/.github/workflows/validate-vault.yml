@@ -38,6 +38,9 @@ jobs:
 
       - name: Run idempotent automation checks
         run: |
+          tmp_dir="$(mktemp -d)"
+          cp -a . "$tmp_dir/"
+          cd "$tmp_dir"
           python _scripts/auto1_extract.py --sample
           python _scripts/auto1_extract.py --sample
           python _scripts/auto2_synthesize.py
