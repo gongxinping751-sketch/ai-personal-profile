@@ -1,0 +1,50 @@
+name: Validate Knowledge Vault
+
+on:
+  push:
+    paths:
+      - "knowledge-vault/**"
+  pull_request:
+    paths:
+      - "knowledge-vault/**"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: knowledge-vault
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check required directories
+        run: |
+          test -d 01_原始资料
+          test -d 02_高价值干货
+          test -d 03_模板库
+          test -d 04_输出
+          test -d _scripts
+
+      - name: Compile automation scripts
+        run: |
+          python -m py_compile _scripts/auto1_extract.py _scripts/auto2_synthesize.py
+
+      - name: Run idempotent automation checks
+        run: |
+          python _scripts/auto1_extract.py --sample
+          python _scripts/auto1_extract.py --sample
+          python _scripts/auto2_synthesize.py
+
+      - name: Verify no unexpected changes
+        run: |
+          git diff --exit-code
+          test -f AGENTS.md
+          test -f 00_索引.md
+          test -f 04_输出/20261214_知识库_Agent共享与引用规范_v1.md

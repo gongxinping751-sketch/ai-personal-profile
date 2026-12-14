@@ -1,0 +1,27 @@
+# 系统与编辑器缓存
+.DS_Store
+Thumbs.db
+desktop.ini
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+
+# Python 与临时文件
+__pycache__/
+*.py[cod]
+*.tmp
+*.temp
+*.bak
+*.bak_*
+*~
+
+# 密钥与本地环境
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+token.json
+
+# 本地回收站
+.trash/
