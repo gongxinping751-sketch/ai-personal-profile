@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REPO = "ssh://git@ssh.github.com:443/gongxinping751-sketch/ai-personal-profile.git"
 BRANCH = "main"
 SUBDIR = "knowledge-vault"
-EXCLUDE_DIRS = {".git", "__pycache__", ".obsidian", ".trash"}
+EXCLUDE_DIRS = {".git", ".workbuddy", "__pycache__", ".obsidian", ".trash"}
 
 
 def run(args: list[str], cwd: Path | None = None, env: dict[str, str] | None = None) -> str:

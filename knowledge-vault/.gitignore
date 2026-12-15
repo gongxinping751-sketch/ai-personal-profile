@@ -23,5 +23,6 @@ __pycache__/
 credentials.json
 token.json
 
-# 本地回收站
+# 本地回收站与工作台元数据
 .trash/
+.workbuddy/
