@@ -11,7 +11,11 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REPO = "ssh://git@ssh.github.com:443/gongxinping751-sketch/ai-personal-profile.git"
+# 默认走 ssh.github.com:443；当 443 端口不可达时，可通过环境变量 KB_MIRROR_REPO 覆盖为标准 22 通道。
+REPO = os.environ.get(
+    "KB_MIRROR_REPO",
+    "ssh://git@ssh.github.com:443/gongxinping751-sketch/ai-personal-profile.git",
+)
 BRANCH = "main"
 SUBDIR = "knowledge-vault"
 EXCLUDE_DIRS = {".git", ".workbuddy", "__pycache__", ".obsidian", ".trash"}
